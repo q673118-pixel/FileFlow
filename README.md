@@ -25,16 +25,14 @@ For Google Play distribution, the all-files permission is subject to Google's re
 ## Build variants
 - `debug`: developer build.
 - `release`: minified build with R8 and resource shrinking.
-- `benchmark`: separate profileable app variant based on Release.
-- `:benchmark`: separate Macrobenchmark instrumentation module.
 
-The Kotlin source is separated into multiple files, but Gradle compiles them together into the same application. The Debug, Release and Benchmark APKs remain separate build outputs.
+GitHub Actions builds and publishes the Debug and Release APKs as two separate downloadable artifacts. Each artifact is a ZIP download containing one APK.
+
+The Kotlin source is separated into multiple files, but Gradle compiles them together into the same application.
 
 ## Build
 Requires JDK 17, Android SDK 35 and Gradle 8.9.
 
 ```bash
-gradle --no-daemon :app:assembleDebug :app:assembleRelease :app:assembleBenchmark
+gradle --no-daemon :app:assembleDebug :app:assembleRelease
 ```
-
-Real Macrobenchmark measurements require a connected physical Android device.
