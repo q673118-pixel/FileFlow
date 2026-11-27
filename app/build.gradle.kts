@@ -24,7 +24,7 @@ android {
         }
         create("benchmark") {
             initWith(getByName("release"))
-            applicationIdSuffix = ".benchmark"
+            applicationIdSuffix = ".optimized"
             versionNameSuffix = "-benchmark"
             signingConfig = signingConfigs.getByName("debug")
             isDebuggable = false

@@ -14,7 +14,7 @@ class FileFlowStartupBenchmark {
     @get:Rule val benchmarkRule = MacrobenchmarkRule()
 
     @Test fun coldStartup() = benchmarkRule.measureRepeated(
-        packageName = "dev.devflow.fileflow.benchmark",
+        packageName = "dev.devflow.fileflow.optimized",
         metrics = listOf(StartupTimingMetric()),
         iterations = 5,
         startupMode = StartupMode.COLD,
