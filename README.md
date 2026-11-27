@@ -25,7 +25,7 @@ The CI beta variants are signed with the Android debug signing key so they can b
 Requires JDK 17, Android SDK 35 and Gradle 8.9.
 
 ```bash
-gradle --no-daemon assembleDebug assembleRelease assembleBenchmark
+gradle --no-daemon :app:assembleDebug :app:assembleRelease :app:assembleBenchmark
 ```
 
 ## Performance tests
