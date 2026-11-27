@@ -4,4 +4,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "FileFlow"
-include(":app")
+include(":app", ":benchmark")
