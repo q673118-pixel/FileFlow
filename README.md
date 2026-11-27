@@ -1,41 +1,40 @@
-# FileFlow Beta 1.0
+# FileFlow Beta 1.1
 
-FileFlow is an Android file manager built with Kotlin, Jetpack Compose and Material 3. Its visual language follows the MathFlow project: Material You surfaces, the purple `#6750A4` accent, 22–30 dp rounded cards, 18 dp horizontal spacing, light/dark color schemes and restrained Compose transitions.
+FileFlow is an Android file manager built with Kotlin, Jetpack Compose and Material 3.
 
-## Current beta scope
-- Select a folder using Android Storage Access Framework (SAF).
-- Browse child folders and files.
-- Search names in the current folder.
-- Create folders.
-- Rename and delete selected items.
-- View file size and modification time.
-- Light/dark theme.
+## UI architecture
+The UI is split into independent source files:
+- `MainActivity.kt` — Android entry point, folder picker and special-access request.
+- `ui/FileFlowApp.kt` — app state, navigation and screens.
+- `ui/components/FileComponents.kt` — reusable file rows, cards and dialogs.
+- `ui/theme/FileFlowTheme.kt` — light and dark Material 3 color schemes.
+- `data/StorageRepository.kt` — file listing and file operations.
+- `data/FileEntry.kt` — shared file model.
 
-This is an early functional beta, not yet a feature-complete replacement for a system file manager. Copy/move, ZIP handling, media preview, favorites persistence and global indexing are not claimed as implemented in this first build.
+The visual system follows MathFlow: purple Material 3 palette, 18 dp page gutters, rounded surfaces, consistent icon buttons, spring-based page transitions and subtle item animations.
+
+## Storage access
+FileFlow supports two modes:
+- **All-files access** — requests Android's special `MANAGE_EXTERNAL_STORAGE` permission and browses shared internal storage.
+- **SAF fallback** — if the special permission is declined, the user can select one folder and browse that folder tree.
+
+Android still restricts other apps' private directories, including `Android/data`. This permission does not bypass Android's protected storage areas.
+
+For Google Play distribution, the all-files permission is subject to Google's restricted-permission policy. Use the SAF fallback if the app's distribution channel or use case does not qualify.
 
 ## Build variants
-- `debug`: debuggable developer build.
-- `release`: minified user build (R8 + resource shrinking).
-- `benchmark`: separately installable, non-debuggable optimized app variant based on Release, with profiling enabled for Macrobenchmark. It is the performance-focused APK, not the test harness.
-- `:benchmark`: separate Macrobenchmark instrumentation module. It measures the app; it is not the optimized app itself.
+- `debug`: developer build.
+- `release`: minified build with R8 and resource shrinking.
+- `benchmark`: separate profileable app variant based on Release.
+- `:benchmark`: separate Macrobenchmark instrumentation module.
 
-The CI beta variants are signed with the Android debug signing key so they can be installed for testing. This is not a Play Store signing setup. Before public store publication, configure a private release keystore in GitHub Actions secrets.
+The Kotlin source is separated into multiple files, but Gradle compiles them together into the same application. The Debug, Release and Benchmark APKs remain separate build outputs.
 
-## Build locally
+## Build
 Requires JDK 17, Android SDK 35 and Gradle 8.9.
 
 ```bash
 gradle --no-daemon :app:assembleDebug :app:assembleRelease :app:assembleBenchmark
 ```
 
-## Performance tests
-Macrobenchmark requires a connected physical Android device and must measure a non-debuggable, profileable target variant. Run on a device with:
-
-```bash
-gradle --no-daemon :benchmark:connectedBenchmarkAndroidTest
-```
-
-The GitHub Actions workflow builds APK artifacts. It does not claim to produce real device benchmark measurements on a generic hosted runner.
-
-## Storage access
-FileFlow uses the Android Storage Access Framework. It does not request broad `MANAGE_EXTERNAL_STORAGE` access. Android provider permissions and scoped-storage limitations apply.
+Real Macrobenchmark measurements require a connected physical Android device.
